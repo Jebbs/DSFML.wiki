@@ -5,7 +5,6 @@ import dsfml.system;
 import dsfml.window;
 import dsfml.graphics;
 import dsfml.audio;
-import std.stdio;
 
 void main()
 {
@@ -15,28 +14,20 @@ void main()
     // Load a sprite to display
     Texture texture = new Texture();
     if(!texture.loadFromFile("cute_image.jpg"))
-    {
-        stderr.writeln("Failed opening texture");
         return;
-    }
+
     auto sprite = new Sprite(texture);
 
     // Create a graphical text to display
     Font font = new Font();
     if(!font.loadFromFile("arial.ttf"))
-    {
-        stderr.writeln("Failed opening font");
         return;
-    }
     auto text = new Text("Hello DSFML", font, 50);
 
     // Load a music to play
     Music music = new Music();
     if(!music.loadFromFile("nice_music.ogg"))
-    {
-        stderr.writeln("Failed opening music");
         return;
-    }
 
     // Play the music
     music.play();
