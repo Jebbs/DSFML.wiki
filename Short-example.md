@@ -12,20 +12,20 @@ void main()
     auto window = new RenderWindow(VideoMode(800, 600), "DSFML window");
 
     // Load a sprite to display
-    Texture texture = new Texture();
+    auto texture = new Texture();
     if(!texture.loadFromFile("cute_image.jpg"))
         return;
 
     auto sprite = new Sprite(texture);
 
     // Create a graphical text to display
-    Font font = new Font();
+    auto font = new Font();
     if(!font.loadFromFile("arial.ttf"))
         return;
     auto text = new Text("Hello DSFML", font, 50);
 
     // Load a music to play
-    Music music = new Music();
+    auto music = new Music();
     if(!music.loadFromFile("nice_music.ogg"))
         return;
 
