@@ -54,7 +54,7 @@ void main()
         }
 
         // Clear screen
-        window.clear(Color.Black);
+        window.clear();
 
         // Draw the sprite
         window.draw(sprite);
