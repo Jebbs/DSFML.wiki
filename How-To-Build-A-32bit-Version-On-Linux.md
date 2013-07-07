@@ -4,6 +4,6 @@ To build SFML, follow this [tutorial](http://www.sfml-dev.org/tutorials/2.0/comp
 
 ![CMake Image](http://i.imgur.com/8e3wCic.png)
 
-Before you click the "Configure" button, select the Advanced check box to display the advanced configuration settings. For the setting CMAKE_CXX_FLAGS, add the compiler switch "-m32" as seen in the picture above. This will force GCC to compile SFML as a 32 bit static library. 
+Before you click the "Configure" button, select the Advanced check box to display the advanced configuration settings. For the setting CMAKE_CXX_FLAGS, add the compiler switch "-m32" as seen in the picture above. This will force GCC to compile SFML as a 32 bit static library. After you added this in, Configure/Generate like normal and you are ready to build.
 
 When compiling CSFML, add the same switch to the same setting and you now have a 32 bit version of CSFML to use with DSFML!
