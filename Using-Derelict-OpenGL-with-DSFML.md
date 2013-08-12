@@ -27,7 +27,7 @@ void main()
 		while (window.pollEvent(event)) 
 		{
 			if (event.type == Event.Closed)
-					running = false;
+			running = false;
 		}
 
 		window.clear();
