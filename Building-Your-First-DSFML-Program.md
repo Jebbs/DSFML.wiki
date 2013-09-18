@@ -4,6 +4,6 @@ Before we begin, you're going to need a couple of things. The first is the DMD c
 
 Step 1 - Downloading everything you need:
 
-There are two parts that make up DSFML as a whole, and I will do my best to clarify which one I am talking about as we go through this tutorial. There is the C/C++ portion of the binding, which I will refer to as DSFML-C, and there is also the D portion of the binding that allows us to use the C portion within D code. I generally refer to the latter portion of the binding simply as DSFML.
+There are two parts that make up DSFML as a whole, and I will do my best to clarify which one I am talking about as we go through this tutorial. There is the C/C++ portion of the binding, which I will refer to as DSFML-C, and there is also the D portion of the binding that allows us to use the C portion within D code. I generally refer to the latter portion of the binding simply as DSFML. We will use DSFML-C to build shared libraries with the SFML code, and we will use the D portion of DSFML to build static D libraries.
 
 *more to come!*
