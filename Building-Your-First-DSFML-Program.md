@@ -34,6 +34,8 @@ Pressing configure again should cause CMake to be happy about the libraries, and
 
 Congratulations! You now have shared libraries!
 
-
+Step 3 - Building D Static Libraries:
+---
+The D static libraries contains the actual code that makes SFML usable with D. 
 
 *more to come!*
