@@ -11,7 +11,11 @@ We are going to be building DSFML-C first. We will need the following to build i
 + C/C++ Compiler that works with CMake, as mentioned above.
 + [CMake](http://www.cmake.org/cmake/resources/software.html)
 + [DSFML-C Sources](https://github.com/Jebbs/DSFML-C)
++ For 32 bit DMD on Windows, 
 
 Building the D part of DSFML is much more simple. For now, we'll just download the [DSFML sources.](https://github.com/Jebbs/DSFML/tree/Experimental)
+
+Step 2 - Building our shared libraries:
+In order to build our shared libraries properly, we'll need a static version of SFML to link against. While the SFML site does offer pre-built static libraries, the best thing to do is build SFML from source. SFML provides [a very good tutorial](http://www.sfml-dev.org/tutorials/2.0/compile-with-cmake.php) using CMake to help with building the library.
 
 *more to come!*
