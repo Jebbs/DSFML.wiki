@@ -4,8 +4,17 @@ Before we begin, you're going to need a couple of things. The first is the DMD c
 
 Basic Info
 ---
-
 There are two parts that make up DSFML as a whole, and I will do my best to clarify which one I am talking about as we go through this tutorial. There is the C/C++ portion of the binding, which I will refer to as DSFML-C(which is in essence a modified version of CSFML), and there is also the D portion of the binding that allows us to use the C portion within D code. I generally refer to the latter portion of the binding simply as DSFML. We will use DSFML-C to build shared libraries that contain the SFML code, and we will use the D portion of DSFML to build static D libraries.
+
+Naming Convention of Libraries
+---
+Before we get too far I would like to touch base on how the libraries themselves are/should be named to help avoid confusion. 
+
+Shared Libraries:
+The shared libraries based off of DSFML-C share the same naming convention as SFML, eg. dsfml-system-2, dsfml-audio-2, dsfml-window-2, etc. If you are going to be using 32 bit DMD on Windows, I *strongly* suggest you use the same convention for the import library names so that dsfml-system-2.dll would be paired with dsfml-system-2.lib, dsfml-audio-2.dll is paired with dsfml-audio-2.lib, etc.
+
+Static Libraries:
+So that the they can be easily differentiated from the shared libraries through name alone and so that they will not get confused with the import libraries on Windows, I follow a similar but slightly different naming convention for the static libraries. Simply put, it is same as the shared library names but with out the version number. On Windows for example, we would have dsfml-system.lib, dsfml-audio.lib, dsfml-window.lib, etc.
 
 Step 1 - Downloading everything you need
 ---
@@ -17,24 +26,14 @@ We are going to be building DSFML-C first. We will need the following to build i
 
 Building the D part of DSFML is much more simple. For now, we'll just download the [DSFML sources.](https://github.com/Jebbs/DSFML/tree/Experimental)
 
-Naming Convention of Libraries
----
-Before we get too far I would like to touch base on how the libraries themselves are/should be named to help avoid confusion later on. 
-
-Shared Libraries:
-The shared libraries based off of DSFML-C share the same naming convention as SFML, eg. dsfml-system-2, dsfml-audio-2, dsfml-window-2, etc. If you are going to be using 32 bit DMD on Windows, I *strongly* suggest you use the same convention for the import library names so that dsfml-system-2.dll would be paired with dsfml-system-2.lib, dsfml-audio-2.dll is paired with dsfml-audio-2.lib, etc.
-
-Static Libraries:
-So that the they can be easily differentiated from the shared libraries through name alone and so that they will not get confused with the import libraries on Windows, I follow a similar but slightly different naming convention for the static libraries. Simply put, it is same as the shared library names but with out the version number. On Windows for example, we would have dsfml-system.lib, dsfml-audio.lib, dsfml-window.lib, etc.
-
 Step 2 - Building our shared libraries
 ---
-In order to build our shared libraries properly, we'll need a static version of SFML to link against. While the SFML site does offer pre-built static libraries, the best thing to do is build SFML from source. SFML provides [a very good tutorial](http://www.sfml-dev.org/tutorials/2.0/compile-with-cmake.php) using CMake to help with building the library. I suggest you take a break from this tutorial and to follow that one, and build your own static SFML libraries. 
+In order to build our shared libraries properly, we'll need a static version of SFML to link against. While the SFML site does offer pre-built static libraries, the best thing to do is build SFML from source. SFML provides [a very good tutorial](http://www.sfml-dev.org/tutorials/2.0/compile-with-cmake.php) on using CMake to help with building the library. I suggest you take a break from this tutorial and to follow that one, and build your own static SFML libraries. 
 
 *Notes:* Currently DSFML is based on SFML 2.0. You can find the sources for that [here](http://www.sfml-dev.org/download/sfml/2.0/SFML-2.0-sources.zip). Also, don't forget to specify that you want a static linkage to the Standard Libraries when using CMake. 
 
 
-Assuming you have been able to build SFML, building DSFML-C should be a breeze. Before we build it, however, you need to make sure that CMake has the information it needs about SFML. The easiest way to do this is to copy the FindSFML.cmake file from "YourSFMLSourceDirectory\cmake\Modules\" to "CMake 2.8\share\cmake-2.8\Modules" (or what ever version of CMake you happen to be using). We already have the DSFML-C sources downloaded, so let's fire up CMake again.
+Assuming you have been able to build SFML, building DSFML-C should be a breeze. Before we build it, however, you need to make sure that CMake has the information it needs about SFML. The easiest way to do this is to copy the FindSFML.cmake file from "YourSFMLSourceDirectory\cmake\Modules\" to "WhereYourCMakeDirectoryIsLocated\CMake 2.8\share\cmake-2.8\Modules" (or what ever version of CMake you happen to be using). We already have the DSFML-C sources downloaded, so let's fire up CMake again.
 
 Set up the source code and build directories, and set up your compiler just like when building SFML. Don't forget to select a static link to the Standard Libraries again! Pressing the Configure button should get everything going, and then CMake will say that it needs to know where the SFML include directory is, as well as the SFML static libraries. I'm assuming you are a competent person, but here's an example because I feel like this page needs some pictures.
 
@@ -46,12 +45,12 @@ Congratulations! You now have shared libraries!
 
 Step 3 - Building D Static Libraries
 ---
-The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build as a build script is included with the sources named "build.d". It only supports DMD, but all you need to do is open up a shell, navigate to the main DSFML directory, run "rdmd build.d", and it will auto build your D static libraries. This very simple for now, but in the future there will be more options when running the included build script. 
+The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build as a build script is included with the sources named "build.d". Unfortunately, it currently only supports DMD. To run the build script, simply open up a shell, navigate to the DSFML directory, run "rdmd build.d", and it will auto build your D static libraries. In the future there will be more options when running the included build script. 
 
 Step 4 - Compiling a basic D program
 ---
 
-Now that we have our shared and static libraries, the rest should be a breeze. Let's go ahead and write some code that uses DSFML to make a window and draw some stuff!
+Now that we have our shared and static libraries, the rest should be a snap. Let's go ahead and write some code that uses DSFML to make a window and draw some stuff!
 
 Let's look at the following code:
 ```
@@ -108,9 +107,9 @@ void main(string[] args)
 }
 ```
 
-This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming in D! 
+This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming with DSFML! 
 
-We need to build it first, so let get our command line set up! I'll be doing it on Windows, but it should be more or less the same on all platforms.
+We need to build it first, so let get our command line set up. I'll be doing it on Windows, but it should be more or less the same on all platforms.
 
 *Notes:* In the command line below, "DSFML\scr" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
 
