@@ -2,12 +2,12 @@ In this tutorial, I'm going to go through the steps needed in order to compile a
 
 Before we begin, you're going to need a couple of things. The first is the DMD compiler. If you don't have it, you can get it [here.](http://dlang.org/download.html) The second thing you'll need is a compiler that works with CMake. I will use GCC(MingW) and Windows 7. 
 
-Basic Info:
+Basic Info
 ---
 
 There are two parts that make up DSFML as a whole, and I will do my best to clarify which one I am talking about as we go through this tutorial. There is the C/C++ portion of the binding, which I will refer to as DSFML-C(which is in essence a modified version of CSFML), and there is also the D portion of the binding that allows us to use the C portion within D code. I generally refer to the latter portion of the binding simply as DSFML. We will use DSFML-C to build shared libraries that contain the SFML code, and we will use the D portion of DSFML to build static D libraries.
 
-Step 1 - Downloading everything you need:
+Step 1 - Downloading everything you need
 ---
 We are going to be building DSFML-C first. We will need the following to build it.
 + C/C++ Compiler that works with CMake, as mentioned above.
@@ -21,8 +21,10 @@ Naming Convention of Libraries
 ---
 Before we get too far I would like to touch base on how the libraries themselves are/should be named to help avoid confusion later on. 
 
+Shared Libraries:
 The shared libraries based off of DSFML-C share the same naming convention as SFML, eg. dsfml-system-2, dsfml-audio-2, dsfml-window-2, etc. If you are going to be using 32 bit DMD on Windows, I *strongly* suggest you use the same convention for the import library names so that dsfml-system-2.dll would be paired with dsfml-system-2.lib, dsfml-audio-2.dll is paired with dsfml-audio-2.lib, etc.
 
+Static Libraries:
 So that the they can be easily differentiated from the shared libraries through name alone and so that they will not get confused with the import libraries on Windows, I follow a similar but slightly different naming convention for the static libraries. Simply put, it is same as the shared library names but with out the version number. On Windows for example, we would have dsfml-system.lib, dsfml-audio.lib, dsfml-window.lib, etc.
 
 Step 2 - Building our shared libraries:
@@ -44,6 +46,6 @@ Congratulations! You now have shared libraries!
 
 Step 3 - Building D Static Libraries:
 ---
-The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build. It only supports DMD, but all you need to do is open up a shell, navigate to the main DSFML directory, run "rdmd build.d", and it will auto build your D static libraries.
+The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build as a build script is included with the sources named "build.d". It only supports DMD, but all you need to do is open up a shell, navigate to the main DSFML directory, run "rdmd build.d", and it will auto build your D static libraries. This very simple for now, but in the future there will be more options when running the included build script. 
 
 *more to come!*
