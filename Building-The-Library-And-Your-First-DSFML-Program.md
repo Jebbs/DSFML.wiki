@@ -27,7 +27,7 @@ The shared libraries based off of DSFML-C share the same naming convention as SF
 Static Libraries:
 So that the they can be easily differentiated from the shared libraries through name alone and so that they will not get confused with the import libraries on Windows, I follow a similar but slightly different naming convention for the static libraries. Simply put, it is same as the shared library names but with out the version number. On Windows for example, we would have dsfml-system.lib, dsfml-audio.lib, dsfml-window.lib, etc.
 
-Step 2 - Building our shared libraries:
+Step 2 - Building our shared libraries
 ---
 In order to build our shared libraries properly, we'll need a static version of SFML to link against. While the SFML site does offer pre-built static libraries, the best thing to do is build SFML from source. SFML provides [a very good tutorial](http://www.sfml-dev.org/tutorials/2.0/compile-with-cmake.php) using CMake to help with building the library. I suggest you take a break from this tutorial and to follow that one, and build your own static SFML libraries. 
 
@@ -44,8 +44,79 @@ Pressing configure again should cause CMake to be happy about the libraries, and
 
 Congratulations! You now have shared libraries!
 
-Step 3 - Building D Static Libraries:
+Step 3 - Building D Static Libraries
 ---
 The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build as a build script is included with the sources named "build.d". It only supports DMD, but all you need to do is open up a shell, navigate to the main DSFML directory, run "rdmd build.d", and it will auto build your D static libraries. This very simple for now, but in the future there will be more options when running the included build script. 
 
-*more to come!*
+Step 4 - Compiling a basic D program
+---
+
+Now that we have our shared and static libraries, the rest should be a breeze. Let's go ahead and write some code that uses DSFML to make a window and draw some stuff!
+
+Let's look at the following code:
+```
+module main;
+
+import dsfml.graphics.all;
+
+void main(string[] args)
+{
+	auto window = new RenderWindow(VideoMode(800,600),"Hello DSFML!");
+
+	auto head = new CircleShape(100);
+	head.fillColor = Color.Green;
+	head.position = Vector2f(300,100);
+
+	auto leftEye = new CircleShape(10);
+	leftEye.fillColor = Color.Blue;
+	leftEye.position = Vector2f(350,150);
+
+	auto rightEye = new CircleShape(10);
+	rightEye.fillColor = Color.Blue;
+	rightEye.position = Vector2f(430,150);
+
+	auto smile = new CircleShape(30);
+	smile.fillColor = Color.Red;
+	smile.position = Vector2f(368,200);
+
+	auto smileCover = new RectangleShape(Vector2f(60,30));
+	smileCover.fillColor = Color.Green;
+	smileCover.position = Vector2f(368,200);
+
+	while (window.isOpen())
+	{
+		Event event;
+
+		while(window.pollEvent(event))
+		{
+			if(event.type == event.EventType.Closed)
+			{
+				window.close();
+			}
+		}
+
+		window.clear();
+
+		window.draw(head);
+		window.draw(leftEye);
+		window.draw(rightEye);
+		window.draw(smile);
+		window.draw(smileCover);
+
+		window.display();
+	}
+}
+```
+
+This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming in D! 
+
+We need to build it first, so let get our command line set up! I'll be doing it on Windows, but it should be more or less the same on all platforms.
+
+*Notes:* In the command line below, "DSFML\scr" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
+
+'''dmd main.d dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib dsfml-system.lib dsfml-window.lib dsfml-graphics.lib  -IDSFML\scr\ -L+DSFMLC\lib\ -L+DSFML\lib\'''
+
+Using this command line, and assuming all of your directories are right, your code should have no problems compiling. Make sure that your program can find the shared libraries when you run it.
+
+Look at him smile!
+![Happy to see you!](http://i.imgur.com/hbt1IBH.png)
