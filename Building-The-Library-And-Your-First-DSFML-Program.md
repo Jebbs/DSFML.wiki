@@ -119,4 +119,7 @@ We need to build it first, so let get our command line set up! I'll be doing it 
 Using this command line, and assuming all of your directories are right, your code should have no problems compiling. Make sure that your program can find the shared libraries when you run it.
 
 Look at him smile!
+
 ![Happy to see you!](http://i.imgur.com/hbt1IBH.png)
+
+That should take care of the basics! Look out for more tutorials on all aspects of DSFML in the future!
