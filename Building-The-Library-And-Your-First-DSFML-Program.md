@@ -113,7 +113,7 @@ We need to build it first, so let get our command line set up. I'll be doing it 
 
 *Notes:* In the command line below, "DSFML\scr" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
 
-'''dmd main.d dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib dsfml-system.lib dsfml-window.lib dsfml-graphics.lib  -IDSFML\scr\ -L+DSFMLC\lib\ -L+DSFML\lib\'''
+```dmd main.d dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib dsfml-system.lib dsfml-window.lib dsfml-graphics.lib  -IDSFML\scr\ -L+DSFMLC\lib\ -L+DSFML\lib\```
 
 Using this command line, and assuming all of your directories are right, your code should have no problems compiling. Make sure that your program can find the shared libraries when you run it.
 
