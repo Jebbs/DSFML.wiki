@@ -35,8 +35,9 @@ Congratulations! You now have shared libraries!
 Step 2.5 - Creating Import Libraries(32 bit Windows Only)
 ---
 On 32 bit Windows, DMD needs proper import libraries to link to in order to make everything happy. We'll be using implib in order to make them(See Step 1 above). We will be running implib on each of our newly made dll's in order to create the right kind of import libraries DMD likes. I keep the same naming convention for the import libraries that the dynamic libraries use, and this also works to help keep the names different between the import libraries and D static libraries. The following are the command lines you can use for building each import library.
-```implib /s lib\dsfml-system-2.lib lib\dsfml-system-2.dll
-implib /s lib\dsfml-network-2.lib lib\dsfml-Network-2.dll
+```
+implib /s lib\dsfml-system-2.lib lib\dsfml-system-2.dll
+implib /s lib\dsfml-network-2.lib lib\dsfml-network-2.dll
 implib /s lib\dsfml-audio-2.lib lib\dsfml-audio-2.dll
 implib /s lib\dsfml-window-2.lib lib\dsfml-window-2.dll
 implib /s lib\dsfml-graphics-2.lib lib\dsfml-graphics-2.dll
