@@ -112,7 +112,7 @@ This code opens a window, and draws a nice smiling face to greet you into a worl
 
 We need to build it first, so let get our command line set up. I'll be doing it on Windows, but it should be more or less the same on all platforms.
 
-*Notes:* In the command line below, "DSFML\scr" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
+*Notes:* In the command line below, "DSFML\scr\" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
 
 ```
 dmd main.d dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib dsfml-system.lib dsfml-window.lib dsfml-graphics.lib -IDSFML\scr\ -L+DSFMLC\lib\ -L+DSFML\lib\
