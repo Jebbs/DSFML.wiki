@@ -28,6 +28,37 @@ Set up the source code and build directories, and set up your compiler just like
 
 ![Finding Everything](http://i.imgur.com/mjPyWPQ.png)
 
+### Mac OS X
+If you're building DSFML-C on a Mac, you need to tell CMake where to find all the Frameworks and libraries required. Here's a list of the Frameworks
+
+```
+CoreAudio
+OpenAL
+CoreFoundation
+ApplicationServices
+OpenGL
+IOKit
+CoreServices
+Cocoa
+Carbon
+```
+
+*Note*: Not all of these may be required. This is what worked for me as of 11/10/13.
+
+You also need to find the right libraries (`glew`, `jpeg`, `sndfile` and `freetype`):
+
+```
+-L/Path/To/Your/SFML/Source/extlibs/libs-osx/lib -lglew -ljpeg  -F/Path/To/Your/SFML/Source/extlibs/libs-osx/Frameworks/ -framework sndfile -framework freetype
+```
+
+All of this needs to be added to `CMAKE_SHARED_LINKER_FLAGS`:
+
+```
+-framework CoreAudio -framework OpenAL -framework CoreFoundation -framework ApplicationServices -framework OpenGL -framework IOKit -framework CoreServices -framework Cocoa -framework Carbon -L/Path/To/Your/SFML/Source/extlibs/libs-osx/lib -lglew -ljpeg  -F/Path/To/Your/SFML/Source/extlibs/libs-osx/Frameworks/ -framework sndfile -framework freetype
+```
+
+### Building
+
 Pressing configure again should cause CMake to be happy about the libraries, and it should also find libsndfile and OpenAL. That means we're ready to generate our make files! Press you some Generate button, and then go build your shared libraries. 
 
 Congratulations! You now have shared libraries!
