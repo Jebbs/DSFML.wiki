@@ -164,6 +164,23 @@ You also have to pass the correct pathing to the `dsfml-xxx.2.dylib` files.
 dmd main.d /Your/Path/To/DFSFML-Source/lib/libdsfml-system.a /Your/Path/To/DFSFML-Source/lib/libdsfml-window.a /Your/Path/To/DFSFML-Source/lib/libdsfml-graphics.a -I/Your/Path/To/DFSFML-Source/src/ -L-L/Your/Path/To/DFSFML-C-Build/lib/ -L-ldsfml-system.2 -L-ldsfml-window.2 -L-ldsfml-graphics.2  -L-ldsfml-system -L-ldsfml-window -L-ldsfml-graphics -g
 ```
 
+After running your program, `./main` you'll probably get:
+
+```bash
+$ ./main 
+dyld: Library not loaded: libdsfml-system.2.dylib
+  Referenced from: ./main
+  Reason: image not found
+```
+
+There are two ways to fix this. One, you can modify the executable so to tell it how to find the libraries. To do this, follow the instructions on `otool` and `install_name_tool` found [here](http://stackoverflow.com/questions/17703510/dyld-library-not-loaded-reason-image-not-loaded).
+
+The other option (arguably better?) is to copy the `.dylib` files to the current directory of the executable:
+
+```
+cp /Your/Path/To/DFSFML-C-Build/*.dylib ./
+```
+
 ### Output
 
 Look at him smile!
