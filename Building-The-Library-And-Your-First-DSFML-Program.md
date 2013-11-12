@@ -142,6 +142,8 @@ void main(string[] args)
 
 This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming with DSFML! 
 
+### Windows
+
 We need to build it first, so let get our command line set up. I'll be doing it on Windows, but it should be more or less the same on all platforms.
 
 *Notes:* In the command line below, "DSFML\scr\" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
@@ -151,6 +153,18 @@ dmd main.d dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib dsfml-syst
 ```
 
 Using this command line, and assuming all of your directories are right, your code should have no problems compiling. Make sure that your program can find the shared libraries when you run it.
+
+### Mac OS X
+
+To build on Mac, you need to do a little bit more work. For some reason, at the time of writing, the `dmd` command requires full paths to the static `libdsfml-xxx.a` libraries.
+
+You also have to pass the correct pathing to the `dsfml-xxx.2.dylib` files.
+
+```
+dmd main.d /Your/Path/To/DFSFML-Source/lib/libdsfml-system.a /Your/Path/To/DFSFML-Source/lib/libdsfml-window.a /Your/Path/To/DFSFML-Source/lib/libdsfml-graphics.a -I/Your/Path/To/DFSFML-Source/src/ -L-L/Your/Path/To/DFSFML-C-Build/lib/ -L-ldsfml-system.2 -L-ldsfml-window.2 -L-ldsfml-graphics.2  -L-ldsfml-system -L-ldsfml-window -L-ldsfml-graphics -g
+```
+
+### Output
 
 Look at him smile!
 
