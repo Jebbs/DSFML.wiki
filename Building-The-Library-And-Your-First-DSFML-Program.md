@@ -89,7 +89,7 @@ Let's look at the following code:
 ```
 module main;
 
-import dsfml.graphics.all;
+import dsfml.graphics;
 
 void main(string[] args)
 {
