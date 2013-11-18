@@ -65,20 +65,20 @@ Congratulations! You now have shared libraries!
 
 Step 2.5 - Creating Import Libraries(32 bit Windows Only)
 ---
-On 32 bit Windows, DMD needs proper import libraries to link to in order to make everything happy. We'll be using implib in order to make them(See Step 1 above). We will be running implib on each of our newly made dll's in order to create the right kind of import libraries DMD likes. I keep the same naming convention for the import libraries that the dynamic libraries use, and this also works to help keep the names different between the import libraries and D static libraries. The following are the command lines you can use for building each import library.
+On 32 bit Windows, DMD needs proper import libraries to link to in order to make everything happy. We'll be using implib in order to make them(See Step 1 above). We will be running implib on each of our newly made dll's in order to create the right kind of import libraries DMD likes. I keep the same naming convention for the import libraries as the shared libraries on OSX and Linux so that linking is more or less the same, and this also works to help keep the names different between the import libraries and D static libraries. The following are the command lines you can use for building each import library.
 ```
-implib /s lib\dsfml-system-2.lib lib\dsfml-system-2.dll
-implib /s lib\dsfml-network-2.lib lib\dsfml-network-2.dll
-implib /s lib\dsfml-audio-2.lib lib\dsfml-audio-2.dll
-implib /s lib\dsfml-window-2.lib lib\dsfml-window-2.dll
-implib /s lib\dsfml-graphics-2.lib lib\dsfml-graphics-2.dll
+implib /s lib\dsfml-system.lib lib\dsfml-system-2.dll
+implib /s lib\dsfml-network.lib lib\dsfml-network-2.dll
+implib /s lib\dsfml-audio.lib lib\dsfml-audio-2.dll
+implib /s lib\dsfml-window.lib lib\dsfml-window-2.dll
+implib /s lib\dsfml-graphics.lib lib\dsfml-graphics-2.dll
 ```
 
-I *strongly* suggest you use the same convention for the import library names so that dsfml-system-2.dll would be paired with dsfml-system-2.lib, dsfml-audio-2.dll is paired with dsfml-audio-2.lib, etc. The rest of the tutorial assumes you do this.
+I *strongly* suggest you use the same convention for the import library names so that whether you're on OSX, Windows, or Linux, linking to "dsfml-xxx" links you to the correct shared library.
 
 Step 3 - Building D Static Libraries
 ---
-The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build as a build script is included with the sources named "build.d". Unfortunately, it currently only supports DMD. To run the build script, simply open up a shell, navigate to the DSFML directory, run "rdmd build.d", and it will auto build your D static libraries. In the future there will be more options when running the included build script. 
+The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build as a build script is included with the sources named "build.d". Unfortunately, it currently only supports DMD. To run the build script, simply open up a shell, navigate to the DSFML directory, run "rdmd build.d", and it will auto build your D static libraries. In the future there will be more options when running the included build script. The naming convention used for the static libraries DSFML uses are libdsfml-xxx-2.a and dsfml-xxx-2.lib respectively.
 
 Step 4 - Compiling a basic D program
 ---
@@ -149,20 +149,14 @@ We need to build it first, so let get our command line set up. I'll be doing it 
 *Notes:* In the command line below, "DSFML\scr\" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
 
 ```
-dmd main.d dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib dsfml-system.lib dsfml-window.lib dsfml-graphics.lib -IDSFML\scr\ -L+DSFMLC\lib\ -L+DSFML\lib\
+dmd main.d dsfml-system.lib dsfml-window.lib dsfml-graphics.lib dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib -IDSFML\scr\ -L+DSFMLC\lib\ -L+DSFML\lib\
 ```
 
 Using this command line, and assuming all of your directories are right, your code should have no problems compiling. Make sure that your program can find the shared libraries when you run it.
 
 ### Mac OS X
 
-To build on Mac, you need to do a little bit more work. For some reason, at the time of writing, the `dmd` command requires full paths to the static `libdsfml-xxx.a` libraries.
-
-You also have to pass the correct pathing to the `dsfml-xxx.2.dylib` files.
-
-```
-dmd main.d /Your/Path/To/DFSFML-Source/lib/libdsfml-system.a /Your/Path/To/DFSFML-Source/lib/libdsfml-window.a /Your/Path/To/DFSFML-Source/lib/libdsfml-graphics.a -I/Your/Path/To/DFSFML-Source/src/ -L-L/Your/Path/To/DFSFML-C-Build/lib/ -L-ldsfml-system.2 -L-ldsfml-window.2 -L-ldsfml-graphics.2  -L-ldsfml-system -L-ldsfml-window -L-ldsfml-graphics -g
-```
+To build on Mac, you need to do a little bit more work. 
 
 After running your program, `./main` you'll probably get:
 
