@@ -156,7 +156,13 @@ Using this command line, and assuming all of your directories are right, your co
 
 ### Mac OS X
 
-To build on Mac, you need to do a little bit more work. 
+-To build on Mac, you need to do a little bit more work. For some reason, at the time of writing, the `dmd` command requires full paths to the static `libdsfml-xxx.a` libraries.
+-
+-You also have to pass the correct pathing to the `dsfml-xxx.2.dylib` files.
+-
+-```
+-dmd main.d /Your/Path/To/DFSFML-Source/lib/libdsfml-system.a /Your/Path/To/DFSFML-Source/lib/libdsfml-window.a /Your/Path/To/DFSFML-Source/lib/libdsfml-graphics.a -I/Your/Path/To/DFSFML-Source/src/ -L-L/Your/Path/To/DFSFML-C-Build/lib/ -L-ldsfml-system.2 -L-ldsfml-window.2 -L-ldsfml-graphics.2 -L-ldsfml-system -L-ldsfml-window -L-ldsfml-graphics -g
+-```  
 
 After running your program, `./main` you'll probably get:
 
