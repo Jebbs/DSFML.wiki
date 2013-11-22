@@ -76,16 +76,35 @@ implib /s lib\dsfml-graphics.lib lib\dsfml-graphics-2.dll
 
 I *strongly* suggest you use the same convention for the import library names so that whether you're on OSX, Windows, or Linux, linking to "dsfml-xxx" links you to the correct shared library.
 
-Step 3 - Building D Static Libraries
+Step 3 - Setting up your DUB application
 ---
-The D static libraries contains the actual code that makes SFML usable with D. These are actually extremely easy to build as a build script is included with the sources named "build.d". Unfortunately, it currently only supports DMD. To run the build script, simply open up a shell, navigate to the DSFML directory, run "rdmd build.d", and it will auto build your D static libraries. In the future there will be more options when running the included build script. The naming convention used for the static libraries DSFML uses are libdsfml-xxx-2.a and dsfml-xxx-2.lib respectively.
+Just like with any new DUB built application, we'll get it initialized. Go to the folder of your choosing, open a terminal, and type(for this exercise) ```dub init dsfml-dubtest```. This will create a new directory with our new dub project set up for us.
+
+
+Next we'll need to set up the package.json. For that, all we'll need to do is add the dsfml graphics package in the dependency list and add the location to the DSFML-C shared libraries(Linix/OSX) or import libraries(Windows) are located to the linker list.
+
+My json file looks like this:
+
+```
+{
+	"name": "dsfml-dubtest",
+	"description": "A minimal D application.",
+	"copyright": "Copyright © 2013, Jeremy",
+	"authors": ["Jeremy"],
+	"lflags" : ["+C:\\Users\\Jeremy\\Dropbox\\dsfml\\"],
+	"dependencies": 
+	{
+		"dsfml:graphics": "~master",
+	}
+}
+```
 
 Step 4 - Compiling a basic D program
 ---
 
-Now that we have our shared and static libraries, the rest should be a snap. Let's go ahead and write some code that uses DSFML to make a window and draw some stuff!
+Now that we have our shared libraries and our DUB project set up, the rest should be a snap. Let's go ahead and write some code that uses DSFML to make a window and draw some stuff!
 
-Let's look at the following code:
+Open up the dub project's source directory, find app.d, and change it to the following:
 ```
 module main;
 
@@ -142,46 +161,15 @@ void main(string[] args)
 
 This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming with DSFML! 
 
-### Windows
 
-We need to build it first, so let get our command line set up. I'll be doing it on Windows, but it should be more or less the same on all platforms.
 
-*Notes:* In the command line below, "DSFML\scr\" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
+Let's build this real quick, and check things out!
 
-```
-dmd main.d dsfml-system.lib dsfml-window.lib dsfml-graphics.lib dsfml-system-2.lib dsfml-window-2.lib dsfml-graphics-2.lib -IDSFML\scr\ -L+DSFMLC\lib\ -L+DSFML\lib\
-```
+While in our dub project's main directory, open a terminal and type ```dub build```
 
-Using this command line, and assuming all of your directories are right, your code should have no problems compiling. Make sure that your program can find the shared libraries when you run it.
+This should get all DSFML dependencies downloaded and set up in your system, and assuming the path to the right shared/import libraries is correct, it'll compile and link the program for you. Make sure that your program can find the shared libraries when you run it, but that's it!
 
-### Mac OS X
 
--To build on Mac, you need to do a little bit more work. For some reason, at the time of writing, the `dmd` command requires full paths to the static `libdsfml-xxx.a` libraries.
--
--You also have to pass the correct pathing to the `dsfml-xxx.2.dylib` files.
--
--```
--dmd main.d /Your/Path/To/DFSFML-Source/lib/libdsfml-system.a /Your/Path/To/DFSFML-Source/lib/libdsfml-window.a /Your/Path/To/DFSFML-Source/lib/libdsfml-graphics.a -I/Your/Path/To/DFSFML-Source/src/ -L-L/Your/Path/To/DFSFML-C-Build/lib/ -L-ldsfml-system.2 -L-ldsfml-window.2 -L-ldsfml-graphics.2 -L-ldsfml-system -L-ldsfml-window -L-ldsfml-graphics -g
--```  
-
-After running your program, `./main` you'll probably get:
-
-```bash
-$ ./main 
-dyld: Library not loaded: libdsfml-system.2.dylib
-  Referenced from: ./main
-  Reason: image not found
-```
-
-There are two ways to fix this. One, you can modify the executable so to tell it how to find the libraries. To do this, follow the instructions on `otool` and `install_name_tool` found [here](http://stackoverflow.com/questions/17703510/dyld-library-not-loaded-reason-image-not-loaded).
-
-The other option (arguably better?) is to copy the `.dylib` files to the current directory of the executable:
-
-```
-cp /Your/Path/To/DFSFML-C-Build/*.dylib ./
-```
-
-### Output
 
 Look at him smile!
 
