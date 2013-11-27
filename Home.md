@@ -1,4 +1,4 @@
-Welcome to the DSFML wiki! 
+Welcome to the DSFML wiki! This wiki is a work in progress, so check back every now and again!
 
 ### Short Example
 Want to see what working with DSFML looks like? Why not take a peek at a [short example](https://github.com/Jebbs/DSFML/wiki/Short-example).
