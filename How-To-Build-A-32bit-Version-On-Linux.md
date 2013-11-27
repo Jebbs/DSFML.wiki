@@ -1,3 +1,6 @@
+
+##This page was created before DSFML worked correctly when built with in 64bits on Linux. The following is no longer accurate for the current version of DSFML.
+
 Because D does not currently work with C's 64 bit ABI( see: http://d.puremagic.com/issues/show_bug.cgi?id=5570), this very short tutorial helps to show how one would force a 32 bit build for both SFML and CSFML on Linux.
 
 To build SFML, follow this [tutorial](http://www.sfml-dev.org/tutorials/2.0/compile-with-cmake.php) with the one difference shown below.
