@@ -13,7 +13,6 @@ We will need the following to build DSFML-C shared libraries.
 + [CMake](http://www.cmake.org/cmake/resources/software.html)
 + [DSFML-C Sources](https://github.com/Jebbs/DSFML-C)
 + For 32 bit DMD on Windows, you'll also need implib which is included in the Digital Mars [Basic Untility Package](http://ftp.digitalmars.com/bup.zip)
-+ [DSFML sources.](https://github.com/Jebbs/DSFML)
 
 Step 2 - Building our shared libraries
 ---
