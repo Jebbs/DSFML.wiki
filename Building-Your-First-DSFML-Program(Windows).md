@@ -68,6 +68,7 @@ This code opens a window, and draws a nice smiling face to greet you into a worl
 
 
 Step 3 - Compiling a basic D program
+---
 Let get our command line set up so that we can see it in action!
 
 *Notes:* In the command line below, "DSFML\scr\" will be the directory where the D source files are located, "DSFML\lib\" is the directory where the D static libraries are located, and "DSFMLC\lib\" is the directory where the  C/C++ shared/import libraries are located.
