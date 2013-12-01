@@ -67,7 +67,7 @@ void main(string[] args)
 This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming with DSFML! 
 
 
-Step 3 - Compiling a basic D program
+Step 3 - Compile!
 ---
 Let get our command line set up so that we can see it in action!
 
