@@ -1,4 +1,4 @@
-DUB is a fantastic tool that will assist you in managing your code, its dependencies, and building your projects. If you haven't downloaded it yet, you can do so [here](http://code.dlang.org/download). For more general information on DUN, look [here](http://code.dlang.org/about).
+DUB is a fantastic tool that will assist you in managing your code, its dependencies, and building your projects. If you haven't downloaded it yet, you can do so [here](http://code.dlang.org/download). For more general information on DUB, look [here](http://code.dlang.org/about).
 
 ###Note: This tutorial assumes you already have build shared libraries from the DSFML-C sources.
 
