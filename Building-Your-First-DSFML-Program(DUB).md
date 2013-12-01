@@ -91,7 +91,7 @@ void main(string[] args)
 
 This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming with DSFML! 
 
-Step 3 - Compiling a basic D program
+Step 3 - Compile!
 ---
 While in our dub project's main directory, open a terminal and type ```dub build```
 
