@@ -25,10 +25,15 @@ My json file on Windows looks like this:
 }
 ```
 
-Step 2 - Compiling a basic D program
+On Linux and OSX, the only difference should be the ```lflags``` line, which will look more like this:
+```
+"lflags" : ["-L/path/to/libraries/"],
+```
+
+Step 2 - Getting some code
 ---
 
-Now that we have the DUB project set up, the rest should be a snap. Let's go ahead and write some code that uses DSFML to make a window and draw some stuff!
+Now that we have the DUB project set up, we need some code for it to run.
 
 Open up the dub project's source directory, find app.d, and change it to the following:
 ```
@@ -87,10 +92,8 @@ void main(string[] args)
 
 This code opens a window, and draws a nice smiling face to greet you into a world of multimedia programming with DSFML! 
 
-
-
-Let's build this real quick, and check things out!
-
+Step 3 - Compiling a basic D program
+---
 While in our dub project's main directory, open a terminal and type ```dub build```
 
 This should get all DSFML D code downloaded and set up in your system, and assuming the path to the right shared/import libraries is correct, it'll compile and link the program for you. Make sure that your program can find the shared libraries when you run it!
