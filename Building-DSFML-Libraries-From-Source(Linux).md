@@ -4,7 +4,6 @@ Basic Info
 ---
 There are two parts that make up DSFML as a whole, and I will do my best to clarify which one I am talking about as we go through this tutorial. There is the C/C++ portion of the binding, which I will refer to as DSFML-C(essentially a modified version of CSFML), and there is also the D portion of the binding that allows us to use the C/C++ portion within D code. I generally refer to the latter portion of the binding as DSFML since it is the part you will be interacting with. In this tutorial, we will use the DSFML-C source to build shared libraries that DSFML uses to run correctly.
 
-###Please try to avoid directories that have spaces when it comes to the shared libraries. There has been reported issues regarding this. 
 
 Step 1 - Downloading everything you need
 ---
@@ -12,7 +11,6 @@ We will need the following to build DSFML-C shared libraries.
 + C/C++ Compiler that works with CMake, as mentioned above.
 + [CMake](http://www.cmake.org/cmake/resources/software.html)
 + [DSFML-C Sources](https://github.com/Jebbs/DSFML-C)
-+ For 32 bit DMD on Windows, you'll also need implib which is included in the Digital Mars [Basic Untility Package](http://ftp.digitalmars.com/bup.zip)
 
 Step 2 - Building static SFML libraries
 ---
