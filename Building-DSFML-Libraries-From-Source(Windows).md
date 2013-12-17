@@ -1,4 +1,4 @@
-###This page may still need updating. Please let me know if you have issues.
+###This page may still be in the process of getting updates. Please [email](mailto:dehaan.jeremiah@gmail.com) me if you have issues.
 
 Basic Info
 ---
