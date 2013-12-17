@@ -22,11 +22,13 @@ You can find the sources for that [here](http://www.sfml-dev.org/download/sfml/2
 
 You should take a break from this tutorial to follow the SFML CMake tutorial and build your own static SFML libraries. 
 
-###You will need to build the SFML static libs with the -fPIC switch to correctly build DSFML-C
+###You will need to build the SFML static libs with the -fPIC switch to correctly build DSFML shared libraries
 
 Step 3 - Building DSFML shared libraries
 ---
 After you have been able to build SFML, building DSFML-C should be a breeze. Before we build it, however, you need to make sure that CMake has the information it needs about SFML. The easiest way to do this is to copy the FindSFML.cmake file from "YourSFMLSourceDirectory/cmake/Modules" to "/usr/share/cmake-2.8/Modules" (or what ever version of CMake you happen to be using). We already have the DSFML-C sources downloaded, so let's fire up CMake again.
+
+###Do not use the -fPIC switch when building the DSFML shared libraries
 
 Set up the source code and build directories, and set up your compiler just like when building SFML. Don't forget to select a static link to the Standard Libraries again! Pressing the Configure button should get everything going, and then CMake will say that it needs to know where the SFML include directory is, as well as the SFML static libraries. Let the system know the locations of these and you should be all set.
 
