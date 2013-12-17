@@ -1,4 +1,4 @@
-###This page isn't ready! Don't follow this tutorial yet!
+###This page may still need updating. Please let me know if you have issues.
 
 Basic Info
 ---
