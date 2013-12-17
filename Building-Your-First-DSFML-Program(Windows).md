@@ -1,3 +1,5 @@
+###This page may still be in the process of getting updates. Please [email](mailto:dehaan.jeremiah@gmail.com) me if you have issues.
+
 Now that we have our dll's and import libraries built, it's time for us to get something that actually runs. To simplify the building process, I go over how to get static libraries that contain the D wrapper code and then build a basic DSFML program. Before we get started, make sure you have actually downloaded the [DSFML sources](https://github.com/Jebbs/DSFML).
 
 
