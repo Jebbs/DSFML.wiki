@@ -24,10 +24,18 @@ My json file on Windows looks like this:
 }
 ```
 
-On Linux and OSX, the only difference should be the ```lflags``` line, which will look more like this:
+OSX, the only difference should be the ```lflags``` line, which will look more like this:
 ```
 "lflags" : ["-L/path/to/libraries/"],
 ```
+
+On Linux, however, we'll need to add a little bit more:
+```
+"lflags" : ["-L/path/to/libraries/ -ljpeg -lGL -lGLU -lfreetype -lGLEW -lX11 -lXrandr"],
+```
+
+A few more libraries are/might be required for the audio and network modules. Stay tuned for a concise list!
+
 
 Step 2 - Getting some code
 ---
