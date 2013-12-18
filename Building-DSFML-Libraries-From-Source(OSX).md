@@ -72,5 +72,5 @@ Now it's time to build your very first DSFML program!
 
 If you plan on building your DSFML programs with DUB, then you can follow [this tutorial](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28DUB%29).
 
-Other wise, you might want to look at [this tutorial](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28Windows%29) which goes over building via the command line.
+Other wise, you might want to look at [this tutorial](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28OSX%29) which goes over building via the command line.
 
