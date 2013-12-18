@@ -78,6 +78,7 @@ Let get our command line set up so that we can see it in action! Sadly, the CMak
 ```
 dmd main.d -IDSFML/scr -L-LDSFMLC/lib -L-LDSFML/lib -L-ldsfml-graphics-2 -L-ldsfml-window-2 -L-ldsfml-system-2 -L-ldsfml-graphics -L-ldsfml-window -L-ldsfml-system -L-ljpeg -L-lGL -L-lGLU -L-lfreetype -L-lGLEW -L-lX11 -L-lXrandr
 ```
+A few more libraries are/might be required for the audio and network modules. Stay tuned for a concise list!
 
 Using this command line, and assuming all of your directories are right, your code should have no problems compiling. Make sure that your program can find the shared libraries when you run it.
 
