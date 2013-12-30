@@ -3,7 +3,7 @@
 
 [Linux 64bit](https://dl.dropboxusercontent.com/u/167365084/DSFML%20for%20Linux.zip) - Compiled December 19th, 2013 on Mint
 
-If there are any changes since that date, feel free to tollow [this](https://github.com/Jebbs/DSFML/wiki/Building-DSFML-Libraries-From-Source%28Linux%29) tutorial to build DSFML binaries yourself from source.
+The DSFML shared libraries are SFML wrapped into libraries D can use, and are needed to get DSFML to work correctly. If you would like to build from source yourself, feel free to follow [this](https://github.com/Jebbs/DSFML/wiki/Building-DSFML-Libraries-From-Source%28Linux%29) tutorial.
 
 
 ####Build Your first DSFML Program
