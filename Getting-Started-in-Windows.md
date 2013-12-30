@@ -1,8 +1,12 @@
-You can find a build of the DSFML 2.0 dll's and import libraries [here](https://dl.dropboxusercontent.com/u/167365084/DSFML%20for%20Windows.zip). They are the latest build as of December 19th, 2013.
+####DLL Downloads:
+[Windows 32bit](https://dl.dropboxusercontent.com/u/167365084/DSFML%20for%20Windows.zip) - Compiled December 19th, 2013
 
-If there are any changes since that date, feel free to tollow [this](https://github.com/Jebbs/DSFML/wiki/Building-DSFML-Libraries-From-Source%28Windows%29) tutorial to build DSFML binaries yourself from source.
+Windows 64bit - Coming 2014(Unless someone else wants to build them for me)
 
-Once you have your binaries acquired, its time to build your first DSFML program!
-If you use dub, follow [this](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28DUB%29) tutorial. 
+The DSFML DLL's are SFML wrapped into libraries D can use, and are needed to get DSFML to work correctly. If you would like to build from source yourself, feel free to follow [this](https://github.com/Jebbs/DSFML/wiki/Building-DSFML-Libraries-From-Source%28Windows%29) tutorial.
 
-If you use the command line, follow [this](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28Windows%29) one instead.
+
+####Build Your first DSFML Program
+[DUB Tutorial](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28DUB%29)
+
+[Command Line Tutorial](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28Windows%29)
