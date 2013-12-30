@@ -1,8 +1,10 @@
-Official binaries will be released soon, so for now building from source is necessary.
+####Shared Library Downloads:
+[OSX](https://dl.dropboxusercontent.com/u/167365084/DSFML%20for%20OSX.zip) - Compiled November 11th, 2013 on Mavericks by @jaredonline. Thanks, Jared!
 
-Follow [this](https://github.com/Jebbs/DSFML/wiki/Building-DSFML-Libraries-From-Source%28OSX%29) tutorial to build DSFML binaries.
+The DSFML shared libraries are SFML wrapped into libraries D can use, and are needed to get DSFML to work correctly. If you would like to build from source yourself, feel free to follow [this](https://github.com/Jebbs/DSFML/wiki/Building-DSFML-Libraries-From-Source%28OSX%29) tutorial.
 
-After that, its time to build your first DSFML program!
-If you use dub, follow [this](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28DUB%29) tutorial. 
 
-If you use the command line, follow [this](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28OSX%29) one instead.
+####Build Your first DSFML Program
+[DUB Tutorial](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28DUB%29) 
+
+[Command Line Tutorial](https://github.com/Jebbs/DSFML/wiki/Building-Your-First-DSFML-Program%28OSX%29)
