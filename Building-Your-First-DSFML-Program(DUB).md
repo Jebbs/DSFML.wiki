@@ -1,5 +1,8 @@
 Now that we have shared libraries, let's get some code going using DUB. DUB is a fantastic tool that will assist you in managing your code, its dependencies, and building your projects. If you haven't downloaded it yet, you can do so [here](http://code.dlang.org/download). For more general information on DUB, look [here](http://code.dlang.org/about).
 
+####Note:
+In order to get DUB to work, you also need to have a D compiler. 
+
 
 Step 1 - Setting up your DUB application
 ---
