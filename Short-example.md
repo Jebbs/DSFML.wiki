@@ -40,7 +40,7 @@ void main()
         while(window.pollEvent(event))
         {
             // Close window
-            if(event.type == Event.Closed)
+            if(event.type == Event.EventType.Closed)
                 window.close();
         }
 
