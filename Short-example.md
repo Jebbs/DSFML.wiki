@@ -26,7 +26,7 @@ void main()
 
     // Load a music to play
     auto music = new Music();
-    if(!music.loadFromFile("nice_music.ogg"))
+    if(!music.openFromFile("nice_music.ogg"))
         return;
 
     // Play the music
