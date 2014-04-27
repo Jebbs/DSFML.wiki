@@ -1,7 +1,7 @@
 Here is the current Road Map. It lists each task needed to get done in order to finish the next Milestone. It lists things in completion order, not necessarily the starting order.
 
 2.1 Updates:
-+ Finish including basic unit tests(DSFML #20)
++ ~~Finish including basic unit tests(DSFML #20)~~
 + Add CONTRIBUTING file to both DSFML and DSFML-C(DSFML #40)
 + Merge SFML Sources Into DSFML-C (DSFML-C #5)
 + Update CMake files (DSFML #69 & DSFML #65 & DSFML #86  & DSFML-C #4)
