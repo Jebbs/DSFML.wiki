@@ -20,4 +20,4 @@ Here is the current Road Map. It lists each task needed to get done in order to 
 2.x Updates:
 + Improved Unit Tests([DSFML #90](../issues/90))
 + Include Event Driven Event System ([DSFML #96](../issues/96))
-+ Do research on requested things([DSFML #45]](../issues/45) & [#46](../issues/46))
++ Do research on requested things([DSFML #45](../issues/45) & [#46](../issues/46))
