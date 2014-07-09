@@ -1,5 +1,7 @@
 Welcome to the DSFML wiki! This wiki is a work in progress, so check back every now and again!
 
+DSFML is currently in the process of getting updated. All the information in the wiki is relevant to the DSFML 2.0 branch, but should be close enough to where you can use it for the master branch.
+
 ### Short Example
 Want to see what working with DSFML looks like? Why not take a peek at a [short example](https://github.com/Jebbs/DSFML/wiki/Short-example).
 
