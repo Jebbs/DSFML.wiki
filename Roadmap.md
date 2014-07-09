@@ -3,7 +3,7 @@ Here is the current Road Map. It lists each task needed to get done in order to 
 2.1 Updates:
 + ~~Finish including basic unit tests([DSFML #20](../issues/20))~~
 + ~~Add CONTRIBUTING file to both DSFML and DSFML-C ([DSFML #40](../issues/40))~~
-+ Merge SFML Sources Into DSFML-C ([DSFML-C #5](../../DSFML-C/issues/5))
++ ~~Merge SFML Sources Into DSFML-C ([DSFML-C #5](../../DSFML-C/issues/5))~~
 + Update CMake files ([DSFML #69](../issues/69) & [DSFML #65](../issues/65) & [DSFML #86](../issues/86)  & [DSFML-C #4](../../DSFML-C/issues/4))
 + Revert classes to being fully wrapped to ease future updating([DSFML #42](../issues/42))
 + Add Ddoc Documentation ([DSFML #33](../issues/33))
