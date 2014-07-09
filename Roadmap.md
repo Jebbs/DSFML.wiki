@@ -8,6 +8,7 @@ Here is the current Road Map. It lists each task needed to get done in order to 
 + Revert classes to being fully wrapped to ease future updating([DSFML #42](../issues/42))
 + Add Ddoc Documentation ([DSFML #33](../issues/33))
 + ~~Move Debug checks to D code ([DSFML #25](../issues/25))~~ (No longer relevant)
++ Create each object in the constructor as opposed to when the data for the object get's loaded ([DSFML #118](../issues/118))
 + Work on new API changes ([DSFML #85](../issues/85) & [#95](../issues/95))
 + Internal Caches ([DSFML #94](../issues/94))
 + Pass all Unit Tests ([DSFML #89](../issues/89))
