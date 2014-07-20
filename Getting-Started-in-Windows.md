@@ -1,5 +1,5 @@
 ####DLL Downloads:
-[Windows 32bit](https://dl.dropboxusercontent.com/u/167365084/DSFML%20for%20Windows.zip) - Compiled December 19th, 2013
+[Windows 32bit](https://dl.dropboxusercontent.com/u/167365084/DSFML%20for%20Windows.zip) - Compiled July 19th, 2014
 
 Windows 64bit - Coming 2014(Unless someone else wants to build them for me)
 
