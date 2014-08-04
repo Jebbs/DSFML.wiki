@@ -27,7 +27,8 @@ My json file on Windows looks like this:
 }
 ```
 
-OSX, the only difference should be the ```lflags``` line, which will look more like this:
+For Linux and OSX users the difference is the `lflags` line, which will look more like this:
+
 ```
 "lflags" : ["-L/path/to/libraries/"],
 ```
