@@ -18,6 +18,7 @@ Here is the current Road Map. It lists each task needed to get done in order to 
 + Create a basic site([DSFML #26](../issues/26))
 + Make any needed wiki changes([DSFML #78](../issues/78))
 +Release binaries that have install scripts if need be. ([DSFML #86](../issues/86))
+
 2.x Updates:
 + Improved Unit Tests([DSFML #90](../issues/90))
 + Include Event Driven Event System ([DSFML #96](../issues/96))
