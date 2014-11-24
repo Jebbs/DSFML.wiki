@@ -22,7 +22,7 @@ My json file on Windows looks like this:
 	"lflags" : ["+C:\\Users\\Jeremy\\Dropbox\\dsfml\\"],
 	"dependencies": 
 	{
-		"dsfml:graphics": "~master",
+		"dsfml:graphics": "~master"
 	}
 }
 ```
