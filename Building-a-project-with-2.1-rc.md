@@ -100,4 +100,37 @@ void main(string[] args)
 }
 ```
 
-Hopefully this is enough to get things going. If you have issues building, please email me. 
+Building and running this should give you a goofy smiling face. 
+
+
+If you want to build via the command line, I have made a script that will build d static libraries to ease the process. The following will download everything and build it for you.
+
+```
+git clone https://github.com/Jebbs/DSFML
+cd DSFML
+dmd build.d
+./build
+```
+If you run the build executable with -help, it will show you some of the other things it supports.
+
+If you build using ldc or gdc it will be detected and the libraries produced will be for that compiler. This is untested on Windows and OSX, but it works for certain on Linux. 
+
+With static libraries in hand, let's build.
+
+On Windows, it should look something like this:
+```
+dmd main.d  -IDSFML\src\ -L+DSFMLC\lib\ -L+DSFML\lib\ dsfml-graphics.lib dsfml-window.lib dsfml-system.lib dsfmlc-graphics.lib dsfmlc-window.lib dsfmlc-system.lib
+```
+or
+```
+dmd main.d -m64 -IDSFML\src\ -L/LIBPATH:DSFMLC\lib\ -L/LIBPATH:DSFML\lib\ dsfml-graphics.lib dsfml-window.lib dsfml-system.lib dsfmlc-graphics.lib dsfmlc-window.lib dsfmlc-system.lib
+```
+
+On Linux and OSX:
+```
+dmd main.d -IDSFML/scr -L-LDSFMLC/lib -L-LDSFML/lib -L-ldsfml-graphics -L-ldsfml-window -L-ldsfml-system -L-ldsfmlc-graphics -L-ldsfmlc-window -L-ldsfmlc-system
+```
+
+Where DSFML/scr is the location of DSFML's source, DSFML/lib is the location of the DSFML static libraries, and DSFMLC/lib is the location of the DSFMLC shared libaries.
+
+Hopefully this is enough to get things going. If you have issues building, please [email](mailto:dehaan.jeremiah@gmail.com) me. 
