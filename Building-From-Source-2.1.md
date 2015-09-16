@@ -6,6 +6,7 @@ This tutorial outlines some of the easiest/fastest ways to get the source built.
 Make sure you have:
 
 + Your D compiler of choice
++ A C/C++ compiler
 + Git
 + CMake
 + sfml dependencies (linux only)
@@ -17,18 +18,18 @@ The DSFML project actually comes in two parts. DSFMLC is a library that wraps SF
 Building DSFMLC
 ===
 
-As DSFML needs DSFMLC to work, we'll build that first. DSFMLC uses CMake in order to configure and generate make files. For a more in depth look on using CMake with DSFMLC, you can look at [SFML's CMake tutorial](http://www.sfml-dev.org/tutorials/2.1/compile-with-cmake.php0 as they are nearly identical in the way they are set up.
+As DSFML needs DSFMLC to work, we'll build that first. DSFMLC uses CMake in order to configure and generate make files. For a more in depth look on using CMake with DSFMLC, you can look at [SFML's CMake tutorial](http://www.sfml-dev.org/tutorials/2.1/compile-with-cmake.php) as they are nearly identical in the way they are set up.
 
 *Note: The following builds the 2.1 version specifically. If you want to build git HEAD, just use git clone https://github.com/Jebbs/DSFMLC.git*
 
 
 **Windows**
 
-On Windows you can use either VC or MinGW as your compiler. You can also use VC to generate 64 bit libraries. DSFMLC also includes implib for easy usage. Also be aware that DSFMLC links the standard library into the the compiled .dll's. 
+On Windows you can use either VC or MinGW as your compiler. You can also use VC to generate 64 bit libraries. DSFMLC also includes implib for easy building of libraries to be used with DMD. Also be aware that since you most likely *do not* need it when using D, DSFMLC statically links the standard library into the the compiled .dll's. 
 
 Here are what I assume will be the three most common set ups:
 
-VC 32bit with implib:
+VC with implib(for usage with DMD):
 ```
 git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFMLC.git
 cd DSFMLC
