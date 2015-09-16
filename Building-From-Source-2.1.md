@@ -11,7 +11,7 @@ Make sure you have:
 + CMake
 + sfml dependencies (linux only)
 
-*This tutorial assumes that git, cmake, and your compiler of choice are installed and you can use them from your terminal of choice*
+*This tutorial assumes that git, cmake, and your compilers of choice are installed and you can use them from your terminal of choice*
 
 The DSFML project actually comes in two parts. DSFMLC is a library that wraps SFML in a C calling convention, and DSFML wraps the calls to the C code in D for more idiomatic usage. In order to use DSFML you will need both.
 
