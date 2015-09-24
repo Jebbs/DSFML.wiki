@@ -9,7 +9,8 @@ Make sure you have:
 + A C/C++ compiler
 + Git
 + CMake
-+ sfml dependencies (linux only)
++ SFML dependencies (Linux only) - pthread, opengl, xlib, xrandr, freetype, glew, jpeg, sndfile, and openal
+
 
 *This tutorial assumes that git, cmake, and your compilers of choice are installed and you can use them from your terminal of choice*
 
