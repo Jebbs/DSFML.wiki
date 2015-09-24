@@ -2,11 +2,11 @@ Information
 ===
 
 Before we begin, make sure you have the follwoing:
-A D compiler
-DSFMLC shared libraries
-DSFML Static libraries (If you don't use DUB)
-DSFML sources/import files (If you don't use DUB)
-DUB (If you use it)
++ A D compiler
++ DSFMLC shared libraries
++ DSFML Static libraries (If you don't use DUB)
++ DSFML sources/import files (If you don't use DUB)
++ DUB (If you use it)
 
 
 We'll use DMD for this tutorial, so read up on how to use your compiler of choice.
