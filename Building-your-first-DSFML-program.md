@@ -1,7 +1,8 @@
-Information
+Introduction
 ===
 
-Before we begin, make sure you have the follwoing:
+Before we begin, make sure you have the following:
+
 + A D compiler
 + DSFMLC shared libraries
 + DSFML Static libraries (If you don't use DUB)
