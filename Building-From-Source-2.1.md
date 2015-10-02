@@ -70,51 +70,7 @@ sudo make install
 Building DSFML
 ===
 
-DSFML comes with a build script that makes it simple to build itself for dmd, gdc, and ldc.
-
-DMD 32 bit
-```
-git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFML.git
-cd DSFML
-rdmd build -m32
-```
-
-DMD 64 bit
-```
-git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFML.git
-cd DSFML
-rdmd build -m64
-```
-
-GDC 32 bit
-```
-git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFML.git
-cd DSFML
-rdmd build -gdc -m32
-```
-
-GDC 64 bit
-```
-git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFML.git
-cd DSFML
-rdmd build -gdc -m64
-```
-
-LDC 32 bit
-```
-git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFML.git
-cd DSFML
-rdmd build -ldc -m32
-```
-
-LDC 64 bit
-```
-git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFML.git
-cd DSFML
-rdmd build -ldc -m64
-```
-
-I use rdmd to run this script for every compiler, however it is smart enough to run correctly based on the system and compiler you choose. 
+DSFML comes with a build script that makes it simple to build itself for dmd, gdc, and ldc. It is smart enough to run correctly based on the system and compiler you use, but in order to use it correctly, your compiler of choice needs to be on PATH.
 
 For example, if you want to build on 32 bit Linux with gdc:
 ```
@@ -124,6 +80,19 @@ gdc build.d -obuild
 ./build
 ```
 This will correctly build 32 bit static libraries for gdc. 
+
+You can also use rdmd if you have it. For example:
+
+```
+git clone -b 2.1 --depth 1 https://github.com/Jebbs/DSFML.git
+cd DSFML
+rdmd build
+```
+will build static libraries for what ever system you happen to be running for use with DMD.
+
+For more information about what the script can do, pass it `-help`.
+
+
 
 
 That is it! You now have shared libraries/dlls ready to go.
